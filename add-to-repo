@@ -1,0 +1,39 @@
+It looks like your Git commands failed because you didn't initialize Git in your ~/API1 directory yet.
+
+The error message fatal: not a git repository (or any of the parent directories): .git means that Git doesn't know this folder should be managed as a project.
+
+Here are the corrected steps you need to follow to set up your repository and push your code to GitHub:
+
+🛠️ Correct Git Setup and Push
+Run these commands in order from your ~/API1 directory to solve the issue:
+
+1. Initialize the Repository
+This creates the hidden .git folder, marking this directory as a Git repository.
+
+Bash
+
+git init
+2. Prepare Files for Tracking
+Create a .gitignore to prevent secret files and large folders (like node_modules) from being uploaded, then add all necessary code files.
+
+Bash
+
+touch .gitignore
+echo "node_modules" >> .gitignore
+echo ".env" >> .gitignore
+git add .
+git commit -m "Initial commit of Node.js login API"
+3. Connect to GitHub and Push
+Now you can successfully run the commands you tried before:
+
+Bash
+
+# Connect the local repository to your remote GitHub repository
+git remote add origin git@github.com:ramram128/React-API.git 
+
+# Rename the current branch to 'main'
+git branch -M main 
+
+# Push the local 'main' branch to the remote 'origin' repository
+git push -u origin main
+After running these steps, your server.js and other files should be live on your ramram128/React-API GitHub repository, making them ready for deployment to a service like Render!
